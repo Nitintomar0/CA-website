@@ -1,0 +1,43 @@
+/* ==========================================================================
+   VRA ASSOCIATES — CINEMATIC ROUTE TRANSITIONS (.vtrn-*)
+   ========================================================================== */
+
+.vtrn-beam {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 1300;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #c5a66a 0%, #ebd29d 60%, #ffffff 100%);
+  box-shadow: 0 0 10px rgba(197, 166, 106, 0.55);
+}
+
+.vtrn-wash {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 75% 65% at 50% 25%,
+    rgba(245, 242, 234, 0.24),
+    rgba(16, 28, 45, 0.14)
+  );
+}
+
+.vtrn-stage {
+  min-height: 100%;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vtrn-beam,
+  .vtrn-wash {
+    display: none !important;
+  }
+}

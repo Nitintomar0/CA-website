@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { MobileNotchedNavigation } from "@/components/layout/MobileNotchedNavigation";
 import { FloatingContactMenu } from "@/components/layout/FloatingContactMenu";
+import { PageTransitionShell } from "@/components/layout/PageTransitionShell";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        {children}
+        <PageTransitionShell>{children}</PageTransitionShell>
         <MobileNotchedNavigation />
         <FloatingContactMenu />
       </body>
