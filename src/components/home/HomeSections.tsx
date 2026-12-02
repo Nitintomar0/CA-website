@@ -1,8 +1,16 @@
-import { ArrowRight, ArrowUpRight, Check, MapPin } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import Link from "next/link";
-import { headOffices, partners } from "@/data/site";
+import { getHomepageInsightsCached } from "@/lib/news-db";
+import { formatPublicationDate } from "@/lib/news-types";
+import { AboutFirmSection } from "./AboutFirmSection";
 import BranchesSectionClient from "./BranchesSectionClient";
+import { FoundingPartnersSection } from "./FoundingPartnersSection";
+import { HeadOfficesSection } from "./HeadOfficesSection";
+import {
+  NewsInsightsSection,
+  type HomeFeaturedInsight,
+  type LatestInsightCard,
+} from "./NewsInsightsSection";
 
 export function TrustStrip() {
   return (
@@ -16,23 +24,7 @@ export function TrustStrip() {
 }
 
 export function AboutPreview() {
-  return (
-    <section className="about section-padding" id="about" aria-labelledby="about-title">
-      <div className="container about__grid">
-        <div className="about__visual">
-          <Image src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1500&q=86" alt="Modern office designed for focused professional work" fill sizes="(max-width: 899px) 100vw, 48vw" />
-          <span>Clarity,<br />considered.</span>
-        </div>
-        <div className="about__content">
-          <p className="eyebrow">About the firm</p>
-          <h2 className="section-heading" id="about-title">A Trusted Partner Beyond the Numbers.</h2>
-          <p className="body-copy">We bring accounting, taxation, assurance and business advisory into a single, considered conversation—so the work is not only complete, but genuinely useful to the decisions in front of you.</p>
-          <p className="about__detail">Careful analysis is only the start. What matters is translating it into a clear next step.</p>
-          <Link className="text-button" href="/about">Discover Our Firm <ArrowUpRight aria-hidden="true" size={17} /></Link>
-        </div>
-      </div>
-    </section>
-  );
+  return <AboutFirmSection />;
 }
 
 export function WhyChooseUsSection() {
@@ -61,19 +53,7 @@ export function WhyChooseUsSection() {
 }
 
 export function TeamSection() {
-  return (
-    <section className="team section-padding" aria-labelledby="team-title">
-      <div className="container">
-        <div className="team__heading"><p className="eyebrow">Founding partners</p><h2 className="section-heading" id="team-title">The People Behind the Perspective</h2><p className="body-copy">A leadership team bringing distinct focus across assurance, taxation and business advisory.</p></div>
-        <div className="partner-grid">
-          {partners.map((partner, index) => <article className="partner-card" key={partner.name}>
-            <div className={`partner-card__portrait partner-card__portrait--${index + 1}`} aria-label={`Portrait placeholder for ${partner.name}`}><span>{partner.initials}</span><small>Portrait field</small></div>
-            <div className="partner-card__body"><p>Founder Partner</p><h3>{partner.name}</h3><span className="partner-card__role">{partner.role}</span><div className="partner-card__meta"><span>{partner.experience}<small>Experience</small></span><span>{partner.qualifications.join(" · ")}<small>Qualifications</small></span></div></div>
-          </article>)}
-        </div>
-      </div>
-    </section>
-  );
+  return <FoundingPartnersSection />;
 }
 
 export function BranchesSection() {
@@ -81,13 +61,7 @@ export function BranchesSection() {
 }
 
 export function OfficesSection() {
-  return (
-    <section className="offices section-padding" aria-labelledby="offices-title">
-      <div className="container"><div className="section-intro"><div><p className="eyebrow">Head offices</p><h2 className="section-heading" id="offices-title">A considered place to begin.</h2></div><p className="body-copy">Visit us at either office for a focused conversation about the work in front of you.</p></div>
-        <div className="office-grid">{headOffices.map((office) => <article className="office-card" key={office.label}><div className="office-card__image"><Image src={office.image} alt="Professional office architecture" fill sizes="(max-width: 899px) 100vw, 50vw" /></div><div className="office-card__body"><p>{office.label}</p><h3>{office.address}</h3><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.address)}`} target="_blank" rel="noreferrer">Get Directions <ArrowUpRight aria-hidden="true" size={17} /></a></div></article>)}</div>
-      </div>
-    </section>
-  );
+  return <HeadOfficesSection />;
 }
 
 export function ApproachSection() {
@@ -95,8 +69,37 @@ export function ApproachSection() {
   return <section className="approach section-padding" aria-labelledby="approach-title"><div className="container"><div className="section-intro"><div><p className="eyebrow">Our approach</p><h2 className="section-heading" id="approach-title">Good advice has a clear sequence.</h2></div><p className="body-copy">A simple process that keeps the work purposeful and the conversation open.</p></div><ol className="approach__steps">{steps.map(([number, title, copy]) => <li key={number}><span>{number}</span><Check aria-hidden="true" size={18} /><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol></div></section>;
 }
 
-export function InsightsSection() {
-  const articles = [["Practice note", "Keeping business information decision-ready", "An editable preview for a future firm-authored article."], ["Perspective", "Making room for better questions", "An editable preview for a future firm-authored article."], ["Guide", "A considered start to business structure", "An editable preview for a future firm-authored article."]];
-  return <section className="insights section-padding" id="insights" aria-labelledby="insights-title"><div className="container"><div className="section-intro"><div><p className="eyebrow">News & insights</p><h2 className="section-heading" id="insights-title">Ideas for the work ahead.</h2></div><p className="body-copy">Configurable editorial previews for future firm-authored insight.</p></div><div className="insights__grid">{articles.map(([category, title, copy], index) => <article className="insight" key={title}><div className={`insight__visual insight__visual--${index + 1}`}><span>0{index + 1}</span></div><div className="insight__body"><p>{category}</p><h3>{title}</h3><span>{copy}</span><Link href="/news">Read Article <ArrowUpRight aria-hidden="true" size={16} /></Link></div></article>)}</div><Link className="text-button insights__more" href="/news">View All Insights <ArrowRight aria-hidden="true" size={17} /></Link></div></section>;
+export async function InsightsSection() {
+  const { featured, latest } = await getHomepageInsightsCached();
+
+  const featuredInsight: HomeFeaturedInsight | null = featured
+    ? {
+        badge: "FEATURED INSIGHT",
+        title: featured.title,
+        description: featured.excerpt || featured.subtitle,
+        date: formatPublicationDate(featured.published_at || featured.created_at),
+        dateIso: (featured.published_at || featured.created_at).slice(0, 10),
+        category: featured.category_name || featured.category_slug,
+        image: featured.cover_image,
+        imageAlt: featured.cover_alt || featured.title,
+        href: `/news/${featured.slug}`,
+      }
+    : null;
+
+  const latestInsights: LatestInsightCard[] = latest.map((article) => ({
+    id: article.id,
+    category: (article.category_name || article.category_slug).toUpperCase(),
+    title: article.title,
+    image: article.cover_image,
+    imageAlt: article.cover_alt || article.title,
+    href: `/news/${article.slug}`,
+  }));
+
+  return (
+    <NewsInsightsSection
+      featuredInsight={featuredInsight}
+      latestInsights={latestInsights}
+    />
+  );
 }
 

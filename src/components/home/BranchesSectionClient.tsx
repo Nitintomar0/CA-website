@@ -1,536 +1,409 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { branches } from "@/data/site";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  INDIA_CITY_POINTS,
+  INDIA_OUTLINE_PATH,
+  INDIA_VIEWBOX_HEIGHT,
+  INDIA_VIEWBOX_WIDTH,
+} from "@/data/indiaMapPaths";
 
-gsap.registerPlugin(ScrollTrigger);
-
-type Position = [number, number];
-
-type LineStringGeometry = {
-  type: "LineString";
-  coordinates: Position[];
-};
-
-type MultiLineStringGeometry = {
-  type: "MultiLineString";
-  coordinates: Position[][];
-};
-
-type PolygonGeometry = {
-  type: "Polygon";
-  coordinates: Position[][];
-};
-
-type MultiPolygonGeometry = {
-  type: "MultiPolygon";
-  coordinates: Position[][][];
-};
-
-type MapGeometry =
-  | LineStringGeometry
-  | MultiLineStringGeometry
-  | PolygonGeometry
-  | MultiPolygonGeometry;
-
-type MapFeatureCollection = {
-  features: {
-    geometry: MapGeometry | null;
-  }[];
-};
-
-const cityCoordinates: Record<string, { lat: number; lon: number }> = {
-  ranchi: { lat: 23.3441, lon: 85.3096 },
-  gaya: { lat: 24.7914, lon: 85.0002 },
-  jaipur: { lat: 26.9124, lon: 75.7873 },
-  chennai: { lat: 13.0827, lon: 80.2707 },
-  ujjain: { lat: 23.1765, lon: 75.7885 },
-};
-
-const VIEW_WIDTH = 440;
-const VIEW_HEIGHT = 520;
-const MAP_PADDING = 34;
-
-function getOuterRings(data: MapFeatureCollection): Position[][] {
-  return data.features.flatMap((feature) => {
-    const geometry = feature.geometry;
-
-    if (!geometry) return [];
-
-    switch (geometry.type) {
-      case "LineString":
-        return [geometry.coordinates];
-
-      case "MultiLineString":
-        return geometry.coordinates;
-
-      case "Polygon":
-        return geometry.coordinates[0]
-          ? [geometry.coordinates[0]]
-          : [];
-
-      case "MultiPolygon":
-        return geometry.coordinates.flatMap((polygon) =>
-          polygon[0] ? [polygon[0]] : [],
-        );
-
-      default:
-        return [];
-    }
-  });
+function getCitySearchUrl(city: string, state: string): string {
+  const query = encodeURIComponent(`${city}, ${state}, India`);
+  return `https://www.google.com/maps/search/?api=1&query=${query}`;
 }
 
 export default function BranchesSectionClient() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [rings, setRings] = useState<Position[][]>([]);
-  const [mapError, setMapError] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadMap() {
-      try {
-        const response = await fetch("/maps/india.geojson");
-
-        if (!response.ok) {
-          throw new Error("India map data could not be loaded.");
-        }
-
-        const data = (await response.json()) as MapFeatureCollection;
-        const outerRings = getOuterRings(data);
-
-        if (!outerRings.length) {
-          throw new Error("India map geometry is empty.");
-        }
-
-        if (!cancelled) {
-          setRings(outerRings);
-        }
-      } catch (error) {
-        console.error("India map loading error:", error);
-
-        if (!cancelled) {
-          setMapError(true);
-        }
-      }
+  const handleDesktopHover = useCallback((index: number) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 899px)").matches
+    ) {
+      return;
     }
-
-    loadMap();
-
-    return () => {
-      cancelled = true;
-    };
+    setActiveIndex(index);
   }, []);
 
-  const mapData = useMemo(() => {
-    if (!rings.length) return null;
-
-    let minLon = Infinity;
-let maxLon = -Infinity;
-let minLat = Infinity;
-let maxLat = -Infinity;
-
-for (const ring of rings) {
-  for (const point of ring) {
-    const [lon, lat] = point;
-
-    if (!Number.isFinite(lon) || !Number.isFinite(lat)) {
-      continue;
-    }
-
-    minLon = Math.min(minLon, lon);
-    maxLon = Math.max(maxLon, lon);
-    minLat = Math.min(minLat, lat);
-    maxLat = Math.max(maxLat, lat);
-  }
-}
-
-if (
-  !Number.isFinite(minLon) ||
-  !Number.isFinite(maxLon) ||
-  !Number.isFinite(minLat) ||
-  !Number.isFinite(maxLat)
-) {
-  return null;
-}
-
-    const meanLatitude = ((minLat + maxLat) / 2) * (Math.PI / 180);
-    const longitudeFactor = Math.cos(meanLatitude);
-
-    const geographicWidth = (maxLon - minLon) * longitudeFactor;
-    const geographicHeight = maxLat - minLat;
-
-    const availableWidth = VIEW_WIDTH - MAP_PADDING * 2;
-    const availableHeight = VIEW_HEIGHT - MAP_PADDING * 2;
-
-    const scale = Math.min(
-      availableWidth / geographicWidth,
-      availableHeight / geographicHeight,
-    );
-
-    const renderedWidth = geographicWidth * scale;
-    const renderedHeight = geographicHeight * scale;
-
-    const offsetX = (VIEW_WIDTH - renderedWidth) / 2;
-    const offsetY = (VIEW_HEIGHT - renderedHeight) / 2;
-
-    const project = ([lon, lat]: Position) => ({
-      x: offsetX + (lon - minLon) * longitudeFactor * scale,
-      y: offsetY + (maxLat - lat) * scale,
-    });
-
-    const path = rings
-  .map((ring) =>
-    ring
-      .map((point, index) => {
-        const projected = project(point);
-
-        return `${index === 0 ? "M" : "L"}${projected.x.toFixed(2)},${projected.y.toFixed(2)}`;
-      })
-      .join(" "),
-  )
-  .join(" ");
-
-    const markers = branches.map((branch) => {
-      const coordinates = cityCoordinates[branch.city.toLowerCase().trim()];
-
-      if (!coordinates) return null;
-
-      return project([coordinates.lon, coordinates.lat]);
-    });
-
-    return { path, markers };
-  }, [rings]);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-
-    if (!section || !mapData) return;
-
-    const mm = gsap.matchMedia();
-
-    const ctx = gsap.context(() => {
-      mm.add("(min-width: 900px)", () => {
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "+=1100",
-            scrub: 1,
-            pin: true,
-            anticipatePin: 1,
-          },
-        });
-
-        timeline
-          .fromTo(
-            ".branches-premium__eyebrow",
-            { y: 24, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.3 },
-          )
-          .fromTo(
-            ".branches-premium__title-line",
-            { yPercent: 110, rotate: 3 },
-            {
-              yPercent: 0,
-              rotate: 0,
-              stagger: 0.12,
-              duration: 0.65,
-              ease: "power3.out",
-            },
-            "-=0.1",
-          )
-          .fromTo(
-            ".branches-premium__copy",
-            { y: 24, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.35 },
-            "-=0.25",
-          )
-          .fromTo(
-            ".branches-premium__map",
-            { scale: 0.9, autoAlpha: 0 },
-            { scale: 1, autoAlpha: 1, duration: 0.7 },
-            "-=0.3",
-          )
-          .fromTo(
-            ".branches-premium__india-outline",
-            { strokeDashoffset: 1 },
-            { strokeDashoffset: 0, duration: 1.5, ease: "none" },
-            "-=0.45",
-          )
-          .fromTo(
-            ".branches-premium__item",
-            { x: 35, autoAlpha: 0 },
-            {
-              x: 0,
-              autoAlpha: 1,
-              stagger: 0.13,
-              duration: 0.45,
-              ease: "power2.out",
-            },
-            "-=1.1",
-          )
-          .fromTo(
-            ".branches-premium__marker",
-            { scale: 0, transformOrigin: "center" },
-            {
-              scale: 1,
-              stagger: 0.12,
-              duration: 0.3,
-              ease: "back.out(2)",
-            },
-            "-=0.8",
-          );
-      });
-
-      mm.add("(max-width: 899px)", () => {
-        gsap.fromTo(
-          ".branches-premium__reveal",
-          { y: 30, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.7,
-            stagger: 0.12,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 78%",
-            },
-          },
-        );
-      });
-    }, section);
-
-    ScrollTrigger.refresh();
-
-    return () => {
-      mm.revert();
-      ctx.revert();
-    };
-  }, [mapData]);
+  const activeBranch = branches[activeIndex] ?? branches[0];
 
   return (
     <section
-      className="branches-premium"
-      ref={sectionRef}
-      aria-labelledby="branches-premium-title"
+      className="brn"
+      id="branches"
+      aria-labelledby="brn-title"
     >
-      <div className="container branches-premium__inner">
-        <div className="branches-premium__intro">
-          <p className="eyebrow eyebrow--light branches-premium__eyebrow branches-premium__reveal">
-            <span />
-            Our branches
+      {/* Architectural ambient lighting layers */}
+      <div className="brn__bg" aria-hidden="true">
+        <div className="brn__glow" />
+        <div className="brn__streaks" />
+        <div className="brn__dots" />
+      </div>
+
+      <div className="container brn__container">
+        {/* Full-Width Introductory Header */}
+        <header className="brn__header">
+          <p className="brn__eyebrow">
+            <span className="brn__eyebrow-line" aria-hidden="true" />
+            OUR BRANCH NETWORK&nbsp;/&nbsp;05 LOCATIONS
           </p>
 
-          <h2
-            className="branches-premium__title"
-            id="branches-premium-title"
-          >
-            <span className="branches-premium__title-line">A nationwide</span>
-            <span className="branches-premium__title-line">presence.</span>
-            <span className="branches-premium__title-line branches-premium__title-accent">
-              One standard.
-            </span>
+          <h2 className="brn__heading" id="brn-title">
+            One connected network.
+            <br />
+            One consistent{" "}
+            <em className="brn__heading-em">standard of care.</em>
           </h2>
 
-          <p className="branches-premium__copy branches-premium__reveal">
-            Five locations. One considered approach to accounting, taxation,
-            assurance and business advisory.
+          <p className="brn__sub">
+            With offices across five Indian locations, we bring a consistent
+            approach to accounting, taxation, assurance and business advisory,
+            wherever your business needs us.
           </p>
+        </header>
 
-          <div className="branches-premium__counter branches-premium__reveal">
-            <strong>05</strong>
-            <span>Locations across India</span>
-          </div>
-        </div>
+        {/* Two-Column Main Composition: India Map (Left) + Directory (Right) */}
+        <div className="brn__grid">
+          {/* Left Panel: Interactive India Network Map */}
+          <div className="brn__map-card">
+            <div className="brn__panel-head">
+              <span className="brn__panel-label">OUR INDIA NETWORK</span>
+              <span className="brn__panel-meta brn__panel-meta--desktop">
+                01 &mdash; 05
+              </span>
+              <span className="brn__panel-meta brn__panel-meta--mobile">
+                05 LOCATIONS
+              </span>
+            </div>
 
-        <div className="branches-premium__map branches-premium__reveal">
-          <div className="branches-premium__map-heading">
-            <span>VRA ASSOCIATES</span>
-            <span>INDIA NETWORK</span>
-          </div>
-
-          <svg
-            className="branches-premium__svg"
-            viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
-            role="img"
-            aria-label="Geographic outline of India with five VRA Associates branch locations"
-          >
-            <defs>
-              <linearGradient
-                id="vraMapGold"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="100%"
+            <div className="brn__map-stage">
+              <svg
+                className="brn__svg"
+                viewBox={`0 0 ${INDIA_VIEWBOX_WIDTH} ${INDIA_VIEWBOX_HEIGHT}`}
+                role="img"
+                aria-label={`Geographic map of India showing five branch city locations. Currently highlighted: ${activeBranch.city}, ${activeBranch.state}.`}
               >
-                <stop offset="0%" stopColor="#E6D5AF" />
-                <stop offset="55%" stopColor="#C7A96F" />
-                <stop offset="100%" stopColor="#927443" />
-              </linearGradient>
+                <defs>
+                  <radialGradient id="brnMapAura" cx="48%" cy="49%" r="48%">
+                    <stop offset="0%" stopColor="rgba(214, 166, 75, 0.22)" />
+                    <stop offset="52%" stopColor="rgba(214, 166, 75, 0.06)" />
+                    <stop offset="100%" stopColor="rgba(16, 27, 43, 0)" />
+                  </radialGradient>
 
-              <radialGradient id="vraMapMarker">
-                <stop offset="0%" stopColor="#FFF6DF" />
-                <stop offset="48%" stopColor="#D7B77A" />
-                <stop offset="100%" stopColor="#A1844E" />
-              </radialGradient>
+                  <linearGradient
+                    id="brnIndiaFill"
+                    x1="15%"
+                    y1="5%"
+                    x2="85%"
+                    y2="95%"
+                  >
+                    <stop offset="0%" stopColor="#162842" />
+                    <stop offset="55%" stopColor="#112036" />
+                    <stop offset="100%" stopColor="#0C1728" />
+                  </linearGradient>
 
-              <filter id="vraMapGlow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
+                  <linearGradient
+                    id="brnMapStroke"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#F0C36A" />
+                    <stop offset="52%" stopColor="#D6A64B" />
+                    <stop offset="100%" stopColor="#B98732" />
+                  </linearGradient>
 
-            {/* Real geographic boundary from the local GeoJSON file */}
-            {mapData && (
-              <path
-                className="branches-premium__india-outline"
-                d={mapData.path}
-                pathLength={1}
-                fill="none"
-                fillRule="evenodd"
-                stroke="url(#vraMapGold)"
-                strokeWidth="1.65"
-                strokeDasharray="1"
-                strokeDashoffset="0"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-              />
-            )}
+                  <linearGradient
+                    id="brnPinBody"
+                    x1="20%"
+                    y1="0%"
+                    x2="80%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#FFF0C4" />
+                    <stop offset="45%" stopColor="#F0C36A" />
+                    <stop offset="100%" stopColor="#B98732" />
+                  </linearGradient>
 
-            {/* Branch markers use the same geographic projection as the map */}
-            {mapData?.markers.map((point, index) => {
-              if (!point) return null;
+                  <radialGradient id="brnPinHalo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="rgba(240, 195, 106, 0.45)" />
+                    <stop offset="55%" stopColor="rgba(214, 166, 75, 0.14)" />
+                    <stop offset="100%" stopColor="rgba(214, 166, 75, 0)" />
+                  </radialGradient>
 
-              const branch = branches[index];
-              const active = activeIndex === index;
+                  <filter
+                    id="brnOutlineGlow"
+                    x="-12%"
+                    y="-12%"
+                    width="124%"
+                    height="124%"
+                  >
+                    <feGaussianBlur stdDeviation="3.2" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
 
-              return (
-                <g
-                  key={branch.city}
-                  className={`branches-premium__marker ${active ? "is-active" : ""}`}
-                  transform={`translate(${point.x}, ${point.y})`}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Select ${branch.city}, ${branch.state}`}
-                  aria-pressed={active}
-                  onClick={() => setActiveIndex(index)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      setActiveIndex(index);
-                    }
-                  }}
-                >
-                  <circle
-                    className="branches-premium__marker-pulse"
-                    r="13"
+                  <clipPath id="brnIndiaClip">
+                    <path d={INDIA_OUTLINE_PATH} fillRule="evenodd" />
+                  </clipPath>
+
+                  <pattern
+                    id="brnDotMatrix"
+                    width="10"
+                    height="10"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <circle
+                      cx="2"
+                      cy="2"
+                      r="0.7"
+                      fill="rgba(214, 166, 75, 0.22)"
+                    />
+                  </pattern>
+                </defs>
+
+                {/* Faint cartographic dot texture patches outside/around India */}
+                <ellipse
+                  cx="355"
+                  cy="145"
+                  rx="82"
+                  ry="65"
+                  fill="url(#brnDotMatrix)"
+                  opacity="0.48"
+                />
+                <ellipse
+                  cx="92"
+                  cy="360"
+                  rx="68"
+                  ry="62"
+                  fill="url(#brnDotMatrix)"
+                  opacity="0.42"
+                />
+
+                {/* Soft gold radial glow behind India */}
+                <ellipse
+                  cx="228"
+                  cy="265"
+                  rx="178"
+                  ry="198"
+                  fill="url(#brnMapAura)"
+                />
+
+                {/* India interior fill + subtle clipped cartographic latitude arcs */}
+                <g clipPath="url(#brnIndiaClip)">
+                  <path
+                    d={INDIA_OUTLINE_PATH}
+                    fill="url(#brnIndiaFill)"
+                    fillRule="evenodd"
                   />
-
-                  <circle
-                    className="branches-premium__marker-halo"
-                    r="9"
-                  />
-
-                  <circle
-                    className="branches-premium__marker-ring"
-                    r="6.5"
-                  />
-
-                  <circle
-                    className="branches-premium__marker-dot"
-                    r="2.8"
-                  />
-
-                  {active && (
-                    <g className="branches-premium__marker-label">
-                      <rect x="12" y="-25" width="76" height="20" rx="2" />
-                      <text x="20" y="-12">
-                        {branch.city.toUpperCase()}
-                      </text>
-                    </g>
-                  )}
+                  <g
+                    fill="none"
+                    stroke="rgba(214, 166, 75, 0.085)"
+                    strokeWidth="0.75"
+                  >
+                    <path d="M40,145 Q235,175 430,138" />
+                    <path d="M40,225 Q235,255 430,218" />
+                    <path d="M40,305 Q235,335 430,298" />
+                    <path d="M40,385 Q235,415 430,378" />
+                    <path d="M165,35 Q158,270 185,500" />
+                    <path d="M250,35 Q245,270 232,500" />
+                    <path d="M335,35 Q330,270 295,500" />
+                  </g>
                 </g>
-              );
-            })}
-          </svg>
 
-          {mapError && (
-            <p className="branches-premium__map-error">
-              India map boundary could not be loaded.
-            </p>
-          )}
+                {/* India luminous perimeter glow + sharp gold border */}
+                <path
+                  className="brn__india-glow"
+                  d={INDIA_OUTLINE_PATH}
+                  fill="none"
+                  fillRule="evenodd"
+                  stroke="rgba(214, 166, 75, 0.5)"
+                  strokeWidth="2.1"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                  filter="url(#brnOutlineGlow)"
+                />
+                <path
+                  className="brn__india-outline"
+                  d={INDIA_OUTLINE_PATH}
+                  fill="none"
+                  fillRule="evenodd"
+                  stroke="url(#brnMapStroke)"
+                  strokeWidth="1.25"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
 
-          {!mapData && !mapError && (
-            <p className="branches-premium__map-loading">
-              Loading India map…
-            </p>
-          )}
+                {/* 5 Geographic City Pin Markers */}
+                {branches.map((branch, index) => {
+                  const key = branch.city.toLowerCase().trim();
+                  const point = INDIA_CITY_POINTS[key];
+                  if (!point) return null;
 
-          <div className="branches-premium__map-footer">
-            <span>GEOGRAPHIC BRANCH NETWORK</span>
-            <span>01 — 05</span>
+                  const active = activeIndex === index;
+
+                  return (
+                    <g
+                      key={branch.city}
+                      className={`brn-pin ${active ? "is-active" : ""}`}
+                      transform={`translate(${point.x}, ${point.y})`}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Select ${branch.city}, ${branch.state} on the map`}
+                      aria-pressed={active}
+                      onMouseEnter={() => handleDesktopHover(index)}
+                      onFocus={() => setActiveIndex(index)}
+                      onClick={() => setActiveIndex(index)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          setActiveIndex(index);
+                        }
+                      }}
+                    >
+                      {/* Invisible enlarged touch/click target for comfortable selection */}
+                      <circle cx="0" cy="-10" r="22" fill="transparent" />
+
+                      {/* Subtle pulse ring for active marker only */}
+                      {active && (
+                        <circle
+                          className="brn-pin__pulse"
+                          cx="0"
+                          cy="-14"
+                          r="13"
+                        />
+                      )}
+
+                      {/* Soft gold halo */}
+                      <circle
+                        className="brn-pin__halo"
+                        cx="0"
+                        cy="-14"
+                        r={active ? 19 : 14}
+                        fill="url(#brnPinHalo)"
+                      />
+
+                      {/* Teardrop gold pin */}
+                      <g className="brn-pin__shape">
+                        <path
+                          className="brn-pin__drop"
+                          d="M0,0 C-4.8,-5.8 -8.2,-10.2 -8.2,-14.6 A8.2,8.2 0 1,1 8.2,-14.6 C8.2,-10.2 4.8,-5.8 0,0 Z"
+                          fill="url(#brnPinBody)"
+                        />
+                        <circle
+                          className="brn-pin__core"
+                          cx="0"
+                          cy="-14.6"
+                          r="2.7"
+                        />
+                      </g>
+
+                      {/* Dark translucent city-label chip */}
+                      <g className="brn-pin__label">
+                        <rect
+                          x={point.labelDx}
+                          y={point.labelDy}
+                          width={point.pillWidth}
+                          height="21"
+                          rx="10.5"
+                        />
+                        <text
+                          x={point.labelDx + point.pillWidth / 2}
+                          y={point.labelDy + 14}
+                          textAnchor="middle"
+                        >
+                          {branch.city}
+                        </text>
+                      </g>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+          </div>
+
+          {/* Right Panel: Interactive Branch Directory */}
+          <div className="brn__locations-card">
+            <div className="brn__panel-head brn__panel-head--locations">
+              <span className="brn__panel-label">OUR LOCATIONS</span>
+              <span className="brn__panel-meta">SELECT A LOCATION</span>
+            </div>
+
+            <ol className="brn__list" aria-label="Branch locations directory">
+              {branches.map((branch, index) => {
+                const active = activeIndex === index;
+                const cityMapsUrl = getCitySearchUrl(branch.city, branch.state);
+
+                return (
+                  <li
+                    key={branch.city}
+                    className={`brn__item ${active ? "is-active" : ""}`}
+                    onMouseEnter={() => handleDesktopHover(index)}
+                  >
+                    <button
+                      type="button"
+                      className="brn__row-trigger"
+                      onClick={() => setActiveIndex(index)}
+                      onFocus={() => setActiveIndex(index)}
+                      aria-pressed={active}
+                    >
+                      <span className="brn__num">0{index + 1}</span>
+                      <span className="brn__divider" aria-hidden="true" />
+                      <span className="brn__place">
+                        <strong>{branch.state}</strong>
+                        <small>{branch.city}</small>
+                      </span>
+                      <span className="brn__pin-icon" aria-hidden="true">
+                        <MapPin size={17} strokeWidth={1.65} />
+                      </span>
+                    </button>
+
+                    <a
+                      href={cityMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="brn__map-link"
+                      aria-label={`Open city-level location search for ${branch.city}, ${branch.state} on Google Maps (opens in new tab)`}
+                      title={`City-level search for ${branch.city}, ${branch.state} on Google Maps`}
+                      onFocus={() => setActiveIndex(index)}
+                    >
+                      <ArrowUpRight
+                        size={17}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </div>
 
-        <div className="branches-premium__locations">
-          <div className="branches-premium__locations-heading branches-premium__reveal">
-            <span>OUR NETWORK</span>
-            <span>SELECT A LOCATION</span>
+        {/* Bottom Signature Strip */}
+        <footer className="brn__footer">
+          <div className="brn__count-group">
+            <strong className="brn__count-num">05</strong>
+            <span className="brn__count-label">
+              LOCATIONS <br className="brn__count-br" />
+              ACROSS INDIA
+            </span>
           </div>
 
-          <ol className="branches-premium__list">
-            {branches.map((branch, index) => (
-              <li
-                className={`branches-premium__item ${
-                  activeIndex === index ? "is-active" : ""
-                }`}
-                key={branch.city}
-              >
-                <button
-                  type="button"
-                  onMouseEnter={() => setActiveIndex(index)}
-                  onFocus={() => setActiveIndex(index)}
-                  onClick={() => setActiveIndex(index)}
-                  aria-pressed={activeIndex === index}
-                  className="branches-premium__branch"
-                >
-                  <span className="branches-premium__number">
-                    0{index + 1}
-                  </span>
+          <span className="brn__footer-rule" aria-hidden="true" />
 
-                  <span className="branches-premium__branch-info">
-                    <strong>{branch.state}</strong>
-                    <small>{branch.city}</small>
-                  </span>
-
-                  <span className="branches-premium__pin">
-                    <MapPin size={17} strokeWidth={1.5} />
-                  </span>
-
-                  <ArrowUpRight
-                    className="branches-premium__arrow"
-                    size={17}
-                    aria-hidden="true"
-                  />
-                </button>
-              </li>
-            ))}
-          </ol>
-
-          <p className="branches-premium__note branches-premium__reveal">
-            Connected by clarity. Guided by professional care.
+          <p className="brn__tagline">
+            Connected by clarity.{" "}
+            <br className="brn__tagline-br" />
+            Guided by professional care.
           </p>
-        </div>
+        </footer>
       </div>
     </section>
   );

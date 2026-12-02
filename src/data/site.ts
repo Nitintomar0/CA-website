@@ -31,6 +31,7 @@ export type Service = {
   image: string;
 };
 
+
 export const services: Service[] = [
   {
     number: "01",
@@ -39,7 +40,7 @@ export const services: Service[] = [
     slug: "accounting-bookkeeping",
     Icon: Calculator,
     tone: "ivory",
-    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1400&q=85",
+    image: "/images/services/01_accounting_financial_services.webp",
   },
   {
     number: "02",
@@ -48,7 +49,7 @@ export const services: Service[] = [
     slug: "company-registration",
     Icon: Building2,
     tone: "gold",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85",
+    image: "/images/services/02_company_registration.webp",
   },
   {
     number: "03",
@@ -57,7 +58,7 @@ export const services: Service[] = [
     slug: "indirect-tax-advisory",
     Icon: Landmark,
     tone: "navy",
-    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85",
+    image: "/images/services/03_indirect_tax_gst.webp",
   },
   {
     number: "04",
@@ -66,7 +67,7 @@ export const services: Service[] = [
     slug: "direct-tax-advisory",
     Icon: Scale,
     tone: "ivory",
-    image: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1400&q=85",
+    image: "/images/services/05_direct_tax_advisory.webp",
   },
   {
     number: "05",
@@ -75,7 +76,7 @@ export const services: Service[] = [
     slug: "auditing-assurance",
     Icon: FileCheck2,
     tone: "navy",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85",
+    image: "/images/services/04_audit_assurance.webp",
   },
   {
     number: "06",
@@ -84,7 +85,7 @@ export const services: Service[] = [
     slug: "risk-business-advisory",
     Icon: BarChart3,
     tone: "gold",
-    image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1400&q=85",
+    image: "/images/services/06_business_advisory.webp",
   },
   {
     number: "07",
@@ -93,9 +94,10 @@ export const services: Service[] = [
     slug: "corporate-secretarial",
     Icon: BriefcaseBusiness,
     tone: "ivory",
-    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
+    image: "/images/services/07_corporate_compliance.webp",
   },
 ];
+
 
 export const partners = [
   {
@@ -104,6 +106,7 @@ export const partners = [
     qualifications: ["B.Com (Hons.)", "FCA", "DISA", "FEMA"],
     role: "Founder Partner & Head of Auditing and Assurance",
     experience: "6+ years",
+    image: "/images/partners/abhishek-tiwari.webp",
   },
   {
     initials: "VT",
@@ -111,6 +114,7 @@ export const partners = [
     qualifications: ["B.Com (Hons.)", "FCA", "ACS", "FEMA"],
     role: "Founder Partner & Head of Taxation & Strategy",
     experience: "6+ years",
+    image: "/images/partners/varun-tiwari-monogram.webp",
   },
   {
     initials: "CR",
@@ -118,6 +122,7 @@ export const partners = [
     qualifications: ["B.Com (Hons.)", "FCA", "DISA"],
     role: "Founder Partner & Head of Business Advisory and Growth Consulting",
     experience: "6+ years",
+    image: "/images/partners/raunak-monogram.webp",
   },
 ] as const;
 

@@ -157,10 +157,6 @@ export function Header() {
     };
   }, []);
 
-  useEffect(() => {
-    setOpenMenu(null);
-    setIsMobileOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     const closeOnOutsidePointer = (event: PointerEvent) => {

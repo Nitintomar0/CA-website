@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import { CareersPageClient } from "@/components/careers/CareersPageClient";
-import { ContactExperience } from "@/components/home/ContactExperience";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 
 export const metadata: Metadata = {
-  title: "Careers",
-  description: "Explore professional interests and prepare an expression of interest with Abhishek Tiwari & Company.",
+  title: "Careers | VRA Associates",
+  description:
+    "Explore career paths, professional disciplines, work culture and submit an expression of interest with VRA Associates — Chartered Accountants.",
 };
 
 export default function CareersPage() {
-  return <><Header /><CareersPageClient /><ContactExperience /><Footer /></>;
+  return (
+    <>
+      <Header />
+      <CareersPageClient />
+      <Footer />
+    </>
+  );
 }

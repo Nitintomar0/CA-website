@@ -7,11 +7,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 
+
 const slides = [
-  { src: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2400&q=88", alt: "A considered modern office interior" },
-  { src: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=2400&q=88", alt: "Professionals in a business consultation" },
-  { src: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=2400&q=88", alt: "Professional reviewing business documents" },
+  {
+    src: "/image copy 3.png",
+    mobileSrc: "/hero-mobile-1.webp",
+    alt: "Chartered Accountancy office",
+  },
+  {
+    src: "/image copy 5.png",
+    mobileSrc: "/hero-mobile-2.webp",
+    alt: "Professional business consultation",
+  },
+  {
+    src: "/image copy 7.png",
+    mobileSrc: "/hero-mobile-3.webp",
+    alt: "Financial and accounting advisory",
+  },
 ];
+
+
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
@@ -147,11 +162,26 @@ export function HeroSection() {
   return (
     <section className="hero" ref={heroRef} aria-labelledby="hero-title">
       <div className="hero__slides" ref={slidesRef} aria-hidden="true">
-        {slides.map((slide, index) => (
-          <div className="hero__slide" key={slide.src}>
-            <Image src={slide.src} alt={slide.alt} fill priority={index === 0} sizes="100vw" />
-          </div>
-        ))}
+
+{slides.map((slide, index) => (
+  <div className="hero__slide" key={slide.src}>
+    <picture className="hero__picture">
+      <source
+        media="(max-width: 767px)"
+        srcSet={slide.mobileSrc}
+      />
+
+      <Image
+        src={slide.src}
+        alt={slide.alt}
+        fill
+        priority={index === 0}
+        sizes="100vw"
+      />
+    </picture>
+  </div>
+))}
+
       </div>
       <div className="hero__overlay" aria-hidden="true" />
       <div className="hero__grain" aria-hidden="true" />

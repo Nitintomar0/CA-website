@@ -1,183 +1,422 @@
 "use client";
 
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { ArrowUpRight, Search } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { formatPublicationDate, getReadingTime, newsCategories, type NewsArticle, type NewsCategory } from "@/data/news";
+import {
+  ArrowRight,
+  Calendar,
+  ChevronDown,
+  Clock,
+  RotateCcw,
+  Search,
+  Sparkles,
+  X,
+} from "lucide-react";
+import {
+  extractTextFromBlock,
+  formatIssueStamp,
+  formatPublicationDate,
+  type NewsArticleRecord,
+  type NewsCategoryRecord,
+} from "@/lib/news-types";
+import { ArticleCard } from "./ArticleCard";
+import "./NewsJournal.css";
 
-const PAGE_SIZE = 6;
-
-function ArticleMeta({ article }: { article: NewsArticle }) {
-  const readingTime = getReadingTime(article);
-  return (
-    <p className="news-meta">
-      <span>{article.category}</span>
-      <time dateTime={article.publishedAt}>{formatPublicationDate(article.publishedAt)}</time>
-      {readingTime ? <small>{readingTime} min read</small> : null}
-    </p>
-  );
+interface NewsPageClientProps {
+  articles: NewsArticleRecord[];
+  categories: NewsCategoryRecord[];
 }
 
-function ArticleCard({ article, featured = false }: { article: NewsArticle; featured?: boolean }) {
-  return (
-    <article className={`news-card ${featured ? "news-card--featured" : ""}`}>
-      <Link href={`/news/${article.slug}`} className="news-card__image" aria-label={`Read ${article.title}`}>
-        <Image src={article.coverImage} alt={article.imageAlt} fill sizes={featured ? "(max-width: 899px) 100vw, 53vw" : "(max-width: 640px) 100vw, 33vw"} />
-      </Link>
-      <div className="news-card__body">
-        <ArticleMeta article={article} />
-        <h2><Link href={`/news/${article.slug}`}>{article.title}</Link></h2>
-        <p>{article.excerpt}</p>
-        <Link className="news-card__link" href={`/news/${article.slug}`}>
-          Read article <ArrowUpRight aria-hidden="true" size={17} />
-        </Link>
-      </div>
-    </article>
-  );
-}
+const INITIAL_PAGE_SIZE = 6;
 
-export function NewsPageClient({ articles }: { articles: NewsArticle[] }) {
-  const rootRef = useRef<HTMLElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
-  const [activeCategory, setActiveCategory] = useState<NewsCategory>("All Updates");
-  const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
+export function NewsPageClient({ articles, categories }: NewsPageClientProps) {
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get("category") || "all";
+  const initialQuery = searchParams.get("q") || "";
 
-  const filteredArticles = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
-    return articles.filter((article) => {
-      const isInCategory = activeCategory === "All Updates" || article.category === activeCategory;
-      const matchesSearch = !normalizedQuery || [article.title, article.excerpt, article.category]
-        .join(" ")
-        .toLocaleLowerCase()
-        .includes(normalizedQuery);
-      return isInCategory && matchesSearch;
-    });
-  }, [activeCategory, articles, query]);
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE_SIZE);
 
-  const featuredArticle = filteredArticles.find((article) => article.featured);
-  const visibleArticles = filteredArticles.filter((article) => article.slug !== featuredArticle?.slug).slice(0, page * PAGE_SIZE);
-  const hasMore = filteredArticles.filter((article) => article.slug !== featuredArticle?.slug).length > visibleArticles.length;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
 
-  useLayoutEffect(() => {
-    const root = rootRef.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const issueStamp = useMemo(() => formatIssueStamp(), []);
+
+  // Sync URL query params cleanly without full page reload
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (activeCategory && activeCategory !== "all") {
+      url.searchParams.set("category", activeCategory);
+    } else {
+      url.searchParams.delete("category");
+    }
+    if (searchQuery.trim()) {
+      url.searchParams.set("q", searchQuery.trim());
+    } else {
+      url.searchParams.delete("q");
+    }
+    window.history.replaceState(null, "", url.pathname + url.search);
+  }, [activeCategory, searchQuery]);
+
+  // GSAP Hero SplitText + Grid Stagger
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
 
     gsap.registerPlugin(ScrollTrigger, SplitText);
-    let titleSplit: SplitText | null = null;
-    const media = gsap.matchMedia();
-    const context = gsap.context(() => {
-      const title = root.querySelector<HTMLElement>(".news-hero h1");
-      const visual = root.querySelector<HTMLElement>(".news-hero__visual");
-      if (title) {
-        titleSplit = SplitText.create(title, { type: "words", wordsClass: "news-hero__word" });
-        gsap.fromTo(titleSplit.words, { yPercent: 115, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.82, stagger: 0.055, ease: "power4.out", delay: 0.1 });
-      }
-      if (visual) gsap.fromTo(visual, { clipPath: "inset(0 0 100% 0)", scale: 1.04 }, { clipPath: "inset(0)", scale: 1, duration: 1.05, ease: "power4.out" });
-
-      media.add("(min-width: 900px)", () => {
-        const revealItems = gsap.utils.toArray<HTMLElement>(".news-reveal", root);
-        revealItems.forEach((element) => gsap.fromTo(element, { y: 30, opacity: 0 }, {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
+    const ctx = gsap.context(() => {
+      if (headlineRef.current) {
+        const split = new SplitText(headlineRef.current, { type: "lines" });
+        gsap.from(split.lines, {
+          yPercent: 28,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.1,
           ease: "power3.out",
-          scrollTrigger: { trigger: element, start: "top 88%", once: true },
-        }));
-        const cards = gsap.utils.toArray<HTMLElement>(".news-card", root);
-        if (cards.length) gsap.fromTo(cards, { y: 26, opacity: 0 }, {
-          y: 0,
-          opacity: 1,
+          clearProps: "transform",
+        });
+      }
+
+      gsap.from(".vjn-featured-section", {
+        y: 26,
+        opacity: 0,
+        duration: 0.8,
+        delay: 0.15,
+        ease: "power3.out",
+        clearProps: "transform",
+      });
+
+      const cards = gsap.utils.toArray<HTMLElement>(".vjn-grid .vjn-card");
+      if (cards.length > 0) {
+        gsap.from(cards, {
+          y: 22,
+          opacity: 0,
           duration: 0.65,
           stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: { trigger: cards[0].parentElement, start: "top 88%", once: true },
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: ".vjn-grid",
+            start: "top 86%",
+            once: true,
+          },
         });
-      });
-    }, root);
+      }
+    }, rootRef);
 
-    return () => {
-      titleSplit?.revert();
-      media.revert();
-      context.revert();
-    };
-  }, []);
+    return () => ctx.revert();
+  }, [activeCategory]);
 
-  const selectCategory = (category: NewsCategory) => {
-    setActiveCategory(category);
-    setPage(1);
-    if (cardsRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.fromTo(cardsRef.current, { opacity: 0.5, y: 8 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out", clearProps: "opacity,transform" });
-    }
-  };
+  const filteredArticles = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return articles.filter((article) => {
+      const catMatch =
+        activeCategory === "all" || article.category_slug === activeCategory;
+      if (!catMatch) return false;
+      if (!q) return true;
+
+      const haystack = [
+        article.title,
+        article.subtitle,
+        article.excerpt,
+        article.category_name || article.category_slug,
+        article.author,
+        ...article.tags,
+        ...article.blocks.map((b) => extractTextFromBlock(b)),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [articles, activeCategory, searchQuery]);
+
+  const isDefaultAllView = activeCategory === "all" && !searchQuery.trim();
+  const featuredArticle = useMemo(() => {
+    if (!isDefaultAllView || filteredArticles.length === 0) return null;
+    return filteredArticles.find((a) => a.featured) ?? filteredArticles[0];
+  }, [filteredArticles, isDefaultAllView]);
+
+  const gridArticles = useMemo(() => {
+    if (!featuredArticle) return filteredArticles;
+    return filteredArticles.filter((a) => a.id !== featuredArticle.id);
+  }, [filteredArticles, featuredArticle]);
+
+  const displayedGridArticles = gridArticles.slice(0, visibleCount);
+  const hasMore = displayedGridArticles.length < gridArticles.length;
+
+  function handleCategorySelect(slug: string) {
+    setActiveCategory(slug);
+    setVisibleCount(INITIAL_PAGE_SIZE);
+  }
+
+  function resetAllFilters() {
+    setActiveCategory("all");
+    setSearchQuery("");
+    setVisibleCount(INITIAL_PAGE_SIZE);
+  }
 
   return (
-    <main ref={rootRef} id="main-content" className="news-page">
-      <section className="news-hero" aria-labelledby="news-title">
-        <div className="container news-hero__grid">
-          <div className="news-hero__copy">
-            <p className="news-hero__label"><span>ATC</span> Editorial desk</p>
-            <h1 id="news-title">Insights That Move Business Forward</h1>
-            <p>Stay informed with professional perspectives, regulatory developments and business insights that matter.</p>
-            <a href="#news-library" className="news-hero__jump">Explore the library <ArrowUpRight aria-hidden="true" size={17} /></a>
+    <div id="main-content" ref={rootRef} className="vjn-root">
+      {/* ── Editorial Masthead Hero ────────────────────────────────────────── */}
+      <section className="vjn-hero" aria-label="Journal introduction">
+        <svg
+          className="vjn-hero__waves"
+          viewBox="0 0 1440 420"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M-60 320 C 260 210, 560 400, 920 260 C 1180 160, 1340 240, 1500 170"
+            stroke="#C6A66B"
+            strokeWidth="1.2"
+            strokeOpacity="0.45"
+          />
+          <path
+            d="M-60 355 C 290 250, 610 415, 960 290 C 1220 190, 1360 270, 1500 205"
+            stroke="#C6A66B"
+            strokeWidth="0.9"
+            strokeOpacity="0.28"
+          />
+        </svg>
+
+        <div className="vjn-container vjn-hero__grid">
+          <div>
+            <div className="vjn-hero__eyebrow-row">
+              <p className="vjn-eyebrow">VRA Associates &bull; Editorial Journal</p>
+              <span className="vjn-issue-pill">
+                <Calendar size={12} aria-hidden="true" /> {issueStamp} Edition
+              </span>
+            </div>
+
+            <h1 ref={headlineRef} className="vjn-hero__title">
+              Regulatory Intelligence &amp; <em>Advisory Perspectives</em>
+            </h1>
+
+            <p className="vjn-hero__lead">
+              Independent briefings on Indian GST reforms, CBIC notifications,
+              direct tax compliance, ICAI technical pronouncements, and financial
+              governance from VRA Associates — Chartered Accountants.
+            </p>
           </div>
-          <div className="news-hero__visual" aria-hidden="true">
-            <Image src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=88" alt="" fill priority sizes="(max-width: 899px) 100vw, 48vw" />
-            <span>JOURNAL<br />01</span>
-          </div>
+
+          <aside className="vjn-hero__meta-card" aria-label="Publication overview">
+            <div className="vjn-hero__meta-stat-row">
+              <div>
+                <span className="vjn-hero__meta-num">{articles.length}</span>
+                <span className="vjn-hero__meta-label">Published Briefings</span>
+              </div>
+              <div>
+                <span className="vjn-hero__meta-num">{categories.length}</span>
+                <span className="vjn-hero__meta-label">Practice Desks</span>
+              </div>
+            </div>
+            <p className="vjn-hero__meta-note">
+              Every perspective is authored and reviewed against official
+              CBIC, Ministry of Finance, CBDT and ICAI technical releases.
+            </p>
+          </aside>
         </div>
       </section>
 
-      <section id="news-library" className="news-library section-padding" aria-labelledby="news-library-title">
-        <div className="container">
-          <div className="news-library__intro news-reveal">
-            <div><p className="eyebrow">The publication</p><h2 id="news-library-title" className="section-heading">A considered view of the matters in front of business.</h2></div>
-            <p>Only firm-approved, published material appears here. Use the filters and search to explore the available library.</p>
-          </div>
+      {/* ── Horizontal Scrollable Category Navigation & Search ────────────── */}
+      <div className="vjn-filter-bar" role="region" aria-label="Filter insights">
+        <div className="vjn-container vjn-filter-bar__inner">
+          <div className="vjn-cats-wrap">
+            <div className="vjn-cats" role="tablist" aria-label="Insight categories">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === "all"}
+                className={`vjn-cat-tab ${activeCategory === "all" ? "is-active" : ""}`}
+                onClick={() => handleCategorySelect("all")}
+              >
+                All Insights
+                <span className="vjn-cat-tab__count">({articles.length})</span>
+              </button>
 
-          {!articles.length ? (
-            <div className="news-empty news-reveal">
-              <span>Editorial desk</span>
-              <h2>New perspectives are being prepared.</h2>
-              <p>We will publish firm-approved insights here when they are ready to share. For a current enquiry, please contact our team directly.</p>
-            </div>
-          ) : featuredArticle ? (
-            <div className="news-feature news-reveal"><ArticleCard article={featuredArticle} featured /></div>
-          ) : null}
-
-          <div className="news-controls news-reveal" aria-label="Filter published insights">
-            <div className="news-category-list" role="tablist" aria-label="News categories">
-              {newsCategories.map((category) => (
+              {categories.map((cat) => (
                 <button
-                  key={category}
+                  key={cat.id}
                   type="button"
                   role="tab"
-                  aria-selected={activeCategory === category}
-                  className={activeCategory === category ? "is-active" : ""}
-                  onClick={() => selectCategory(category)}
+                  aria-selected={activeCategory === cat.slug}
+                  className={`vjn-cat-tab ${
+                    activeCategory === cat.slug ? "is-active" : ""
+                  }`}
+                  onClick={() => handleCategorySelect(cat.slug)}
                 >
-                  {category}
+                  {cat.name}
+                  {typeof cat.article_count === "number" ? (
+                    <span className="vjn-cat-tab__count">({cat.article_count})</span>
+                  ) : null}
                 </button>
               ))}
             </div>
-            <label className="news-search">
-              <span className="sr-only">Search published insights</span>
-              <Search aria-hidden="true" size={17} />
-              <input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder="Search insights" type="search" />
-            </label>
           </div>
 
-          <div className="news-grid" ref={cardsRef} aria-live="polite">
-            {visibleArticles.map((article) => <ArticleCard key={article.slug} article={article} />)}
+          <div className="vjn-search">
+            <Search size={15} className="vjn-search__icon" aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Search insights by keyword, section or notification"
+              className="vjn-search__input"
+              placeholder="Search GST, REG-38, RCM..."
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setVisibleCount(INITIAL_PAGE_SIZE);
+              }}
+            />
+            {searchQuery ? (
+              <button
+                type="button"
+                aria-label="Clear search query"
+                className="vjn-search__clear"
+                onClick={() => setSearchQuery("")}
+              >
+                <X size={13} />
+              </button>
+            ) : null}
           </div>
-          {articles.length > 0 && !visibleArticles.length ? <p className="news-results-empty">No published insights match this selection.</p> : null}
-          {hasMore ? <button className="news-load-more" type="button" onClick={() => setPage((current) => current + 1)}>Load more perspectives <ArrowUpRight aria-hidden="true" size={17} /></button> : null}
         </div>
-      </section>
-    </main>
+      </div>
+
+      {/* ── Journal Body ───────────────────────────────────────────────────── */}
+      <main className="vjn-main">
+        <div className="vjn-container">
+          {featuredArticle ? (
+            <section
+              className="vjn-featured-section"
+              aria-label="Featured perspective"
+            >
+              <Link
+                href={`/news/${featuredArticle.slug}`}
+                className="vjn-featured-card"
+              >
+                <div className="vjn-featured-card__media">
+                  <img
+                    src={featuredArticle.cover_image}
+                    alt={featuredArticle.cover_alt || featuredArticle.title}
+                  />
+                  <div className="vjn-featured-card__scrim" />
+                </div>
+
+                <div className="vjn-featured-card__body">
+                  <div>
+                    <div
+                      style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        alignItems: "center",
+                        gap: 12,
+                      }}
+                    >
+                      <span className="vjn-badge-gold">
+                        <Sparkles size={11} aria-hidden="true" /> Featured Insight
+                      </span>
+                      <span className="vjn-badge-category vjn-badge-category--light">
+                        {featuredArticle.category_name || featuredArticle.category_slug}
+                      </span>
+                    </div>
+
+                    <h2 className="vjn-featured-card__title">
+                      {featuredArticle.title}
+                    </h2>
+
+                    <p className="vjn-featured-card__excerpt">
+                      {featuredArticle.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="vjn-featured-card__footer">
+                    <div className="vjn-meta-line vjn-meta-line--light">
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                        <Calendar size={13} aria-hidden="true" />
+                        {formatPublicationDate(featuredArticle.published_at)}
+                      </span>
+                      <span>&bull;</span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                        <Clock size={13} aria-hidden="true" />
+                        {featuredArticle.reading_time} min read
+                      </span>
+                    </div>
+
+                    <span className="vjn-read-cta">
+                      Read Briefing <ArrowRight size={14} aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </section>
+          ) : null}
+
+          <div className="vjn-section-bar">
+            <h2 className="vjn-section-bar__title">
+              {activeCategory === "all"
+                ? searchQuery.trim()
+                  ? `Search Results for "${searchQuery.trim()}"`
+                  : "Latest Briefings & Perspectives"
+                : categories.find((c) => c.slug === activeCategory)?.name ||
+                  "Selected Insights"}
+            </h2>
+            <span className="vjn-section-bar__count">
+              Showing {displayedGridArticles.length + (featuredArticle ? 1 : 0)} of{" "}
+              {filteredArticles.length} insight{filteredArticles.length === 1 ? "" : "s"}
+            </span>
+          </div>
+
+          {filteredArticles.length === 0 ? (
+            <div className="vjn-empty">
+              <h3>No insights matched your criteria</h3>
+              <p>
+                No published briefings matched your current category or search
+                query. Clear filters to return to the full VRA Associates editorial
+                archive.
+              </p>
+              <button
+                type="button"
+                className="vjn-btn-load"
+                onClick={resetAllFilters}
+              >
+                <RotateCcw size={14} aria-hidden="true" /> Reset All Filters
+              </button>
+            </div>
+          ) : (
+            <>
+              {displayedGridArticles.length > 0 ? (
+                <div className="vjn-grid">
+                  {displayedGridArticles.map((article) => (
+                    <ArticleCard key={article.id} article={article} />
+                  ))}
+                </div>
+              ) : null}
+
+              {hasMore ? (
+                <div className="vjn-load-more">
+                  <button
+                    type="button"
+                    className="vjn-btn-load"
+                    onClick={() => setVisibleCount((c) => c + INITIAL_PAGE_SIZE)}
+                  >
+                    Load More Perspectives <ChevronDown size={15} aria-hidden="true" />
+                  </button>
+                </div>
+              ) : null}
+            </>
+          )}
+        </div>
+      </main>
+    </div>
   );
 }

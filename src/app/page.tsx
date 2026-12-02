@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { AboutPreview, ApproachSection, BranchesSection, InsightsSection, OfficesSection, TeamSection, TrustStrip, WhyChooseUsSection } from "@/components/home/HomeSections";
-import { ContactExperience } from "@/components/home/ContactExperience";
+import { AboutPreview, ApproachSection, BranchesSection, InsightsSection, OfficesSection, TeamSection, TrustStrip } from "@/components/home/HomeSections";
+import { WhyChooseUsSection } from "@/components/home/WhyChooseUsSection";
+import { HomeContactSection } from "@/components/home/HomeContactSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ServicesShowcase } from "@/components/home/ServicesShowcase";
 import { Footer } from "@/components/layout/Footer";
@@ -27,8 +28,8 @@ export default function Home() {
         <OfficesSection />
         <ApproachSection />
         <InsightsSection />
-<SocialAccountsSection />
-<ContactExperience />
+        <SocialAccountsSection />
+        <HomeContactSection />
       </main>
       <Footer />
     </>
