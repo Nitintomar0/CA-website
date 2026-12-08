@@ -256,7 +256,7 @@ export function WhyChooseUsSection() {
           <span className="wcu__image-curve" aria-hidden="true" />
           <div className="wcu__image-wrap" ref={imageRef}>
             <Image
-              src="/image copy 3.png"
+              src="/image copy 10.png"
               alt="Chartered Accountant reviewing financial documents during a client consultation"
               fill
               sizes="(max-width: 899px) 100vw, 44vw"

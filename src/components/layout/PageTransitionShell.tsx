@@ -150,7 +150,7 @@ export function PageTransitionShell({
       gsap.set(stage, { clearProps: "transform,opacity" });
       if (beam) gsap.set(beam, { opacity: 0, scaleX: 0 });
       if (wash) gsap.set(wash, { opacity: 0 });
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+      requestAnimationFrame(() => ScrollTrigger.refresh(true));
       return;
     }
 
@@ -194,7 +194,8 @@ export function PageTransitionShell({
           ease: "power3.out",
           clearProps: "transform,opacity",
           onComplete: () => {
-            ScrollTrigger.refresh();
+            gsap.set(stage, { clearProps: "transform,opacity" });
+            ScrollTrigger.refresh(true);
           },
         }
       );

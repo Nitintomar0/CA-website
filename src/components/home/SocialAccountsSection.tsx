@@ -37,14 +37,14 @@ const socialAccounts: SocialAccount[] = [
     id: "facebook",
     name: "Facebook",
     description: "Stay connected with our latest announcements.",
-    image: "/socials/facebook.svg",
+    image: "/socials/facebook.png",
     href: null,
   },
   {
     id: "youtube",
     name: "YouTube",
     description: "Insights, guidance and financial knowledge.",
-    image: "/socials/youtube.svg",
+    image: "/socials/youtube.png",
     href: null,
   },
 ];

@@ -32,7 +32,6 @@
 
 .vtrn-stage {
   min-height: 100%;
-  will-change: opacity, transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

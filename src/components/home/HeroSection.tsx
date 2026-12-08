@@ -10,7 +10,7 @@ import { useLayoutEffect, useRef } from "react";
 
 const slides = [
   {
-    src: "/image copy 3.png",
+    src: "/image copy 10.png",
     mobileSrc: "/hero-mobile-1.webp",
     alt: "Chartered Accountancy office",
   },
