@@ -1,0 +1,574 @@
+/* ==========================================================================
+   SERVICE 06: RISK & BUSINESS ADVISORY (.sp-risk-*)
+   Identity: The Strategic Growth Experience
+   Palette: Deep Navy (#101D32), Midnight Navy (#0B1728), Warm Ivory (#F5F1E8),
+            Champagne Gold (#C5A66A), Soft White (#FFFFFF)
+   ========================================================================== */
+
+.sp-risk {
+  background: #101d32;
+  color: #f5f1e8;
+  overflow-x: clip;
+}
+
+.sp-risk__wrap {
+  width: min(1340px, calc(100% - var(--page) * 2));
+  margin-inline: auto;
+}
+
+.sp-risk__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #dfbe7b;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.sp-risk__kicker::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ── SECTION 01: STRATEGIC GROWTH ASYMMETRIC HERO ──────────────────────── */
+
+.sp-risk-hero {
+  position: relative;
+  padding: clamp(134px, 15.5vh, 178px) 0 clamp(80px, 9vw, 124px);
+  background:
+    radial-gradient(ellipse 60% 56% at 84% 28%, rgba(197, 166, 106, 0.16) 0%, transparent 72%),
+    linear-gradient(155deg, #0b1728 0%, #101d32 100%);
+  isolation: isolate;
+}
+
+/* Abstract diagonal champagne-gold growth trajectory curves */
+.sp-risk-hero__vectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sp-risk-hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(350px, 0.92fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+}
+
+.sp-risk-hero__title {
+  margin: 18px 0 22px;
+  font-family: var(--display);
+  font-size: clamp(48px, 5.4vw, 84px);
+  font-weight: 400;
+  letter-spacing: -0.034em;
+  line-height: 0.94;
+  color: #ffffff;
+}
+
+.sp-risk-hero__title em {
+  display: block;
+  font-style: italic;
+  color: #c5a66a;
+}
+
+.sp-risk-hero__lead {
+  max-width: 49ch;
+  margin: 0 0 32px;
+  color: rgba(245, 241, 232, 0.8);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.72;
+}
+
+.sp-risk-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.sp-risk-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 26px;
+  background: #c5a66a;
+  color: #0b1728;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.sp-risk-hero__cta:hover {
+  transform: translateY(-2px);
+  background: #dec082;
+}
+
+.sp-risk-hero__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5f1e8;
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(197, 166, 106, 0.45);
+  padding-bottom: 4px;
+}
+
+.sp-risk-hero__media {
+  position: relative;
+}
+
+.sp-risk-hero__chamfer {
+  position: relative;
+  aspect-ratio: 16 / 10.8;
+  clip-path: polygon(8% 0, 100% 0, 100% 88%, 92% 100%, 0 100%, 0 12%);
+  overflow: hidden;
+  border: 1px solid rgba(197, 166, 106, 0.45);
+  box-shadow: 0 28px 60px -22px rgba(0, 0, 0, 0.65);
+}
+
+.sp-risk-hero__chamfer img {
+  object-fit: cover;
+}
+
+.sp-risk-hero__offset-rule {
+  position: absolute;
+  inset: -14px -14px auto auto;
+  width: 48%;
+  height: 48%;
+  border-top: 2px solid #c5a66a;
+  border-right: 2px solid #c5a66a;
+  pointer-events: none;
+}
+
+/* ── SECTION 02: BUSINESS CHALLENGES (EDITORIAL QUESTIONS & THESIS) ──────── */
+
+.sp-risk-challenges {
+  padding: clamp(72px, 8.5vw, 122px) 0;
+  background: #f5f1e8;
+  color: #101d32;
+}
+
+.sp-risk-challenges__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(300px, 0.98fr);
+  gap: clamp(36px, 5vw, 76px);
+  align-items: center;
+}
+
+.sp-risk-challenges h2 {
+  margin: 12px 0 22px;
+  font-family: var(--display);
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: #101d32;
+}
+
+.sp-risk-questions {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(16, 29, 50, 0.16);
+}
+
+.sp-risk-questions li {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(16, 29, 50, 0.16);
+  font-family: var(--display);
+  font-size: clamp(19px, 1.7vw, 24px);
+  color: #101d32;
+  line-height: 1.24;
+}
+
+.sp-risk-questions span {
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9e7937;
+  padding-top: 4px;
+}
+
+.sp-risk-challenges__visual {
+  position: relative;
+  display: grid;
+  gap: 20px;
+}
+
+.sp-risk-challenges__photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgba(16, 29, 50, 0.14);
+}
+
+.sp-risk-challenges__photo img {
+  object-fit: cover;
+}
+
+.sp-risk-challenges__thesis {
+  margin: 0;
+  padding: 20px 22px;
+  background: #ffffff;
+  border-left: 3px solid #c5a66a;
+  color: #414b59;
+  font-size: 14.5px;
+  line-height: 1.72;
+}
+
+/* ── SECTION 03: FOUR NON-UNIFORM STRATEGIC PILLARS ─────────────────────── */
+
+.sp-risk-pillars {
+  padding: clamp(72px, 8.5vw, 122px) 0;
+  background: #ffffff;
+  color: #101d32;
+}
+
+.sp-risk-pillars__head {
+  max-width: 740px;
+  margin-bottom: clamp(36px, 4.5vw, 56px);
+}
+
+.sp-risk-pillars__head h2 {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 3.8vw, 54px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: #101d32;
+}
+
+.sp-risk-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Pillar 1: Wide Dark Split Banner */
+.sp-risk-pillar--banner {
+  grid-column: span 7;
+  padding: clamp(28px, 3.4vw, 44px);
+  background: #101d32;
+  color: #f5f1e8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Pillar 2: Chamfered Gold Ring Thesis Card */
+.sp-risk-pillar--radar {
+  grid-column: span 5;
+  padding: clamp(28px, 3.4vw, 44px);
+  background: #f5f1e8;
+  border: 1px solid rgba(197, 166, 106, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Pillar 3: Visual Photo Split Panel */
+.sp-risk-pillar--photo {
+  grid-column: span 5;
+  background: #0b1728;
+  color: #f5f1e8;
+  display: grid;
+  grid-template-rows: 190px 1fr;
+  overflow: hidden;
+}
+
+.sp-risk-pillar__thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sp-risk-pillar__thumb img {
+  object-fit: cover;
+}
+
+.sp-risk-pillar__photo-body {
+  padding: clamp(24px, 3vw, 34px);
+}
+
+/* Pillar 4: Bordered Executive Diagnostic Brief */
+.sp-risk-pillar--brief {
+  grid-column: span 7;
+  padding: clamp(28px, 3.4vw, 44px);
+  background: #faf7f1;
+  border: 1px solid rgba(16, 29, 50, 0.16);
+  border-top: 4px solid #101d32;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.sp-risk-pillar-num {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #c5a66a;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.sp-risk-pillar h3 {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.sp-risk-pillar p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+.sp-risk-pillar__sub {
+  padding-top: 16px;
+  border-top: 1px solid rgba(197, 166, 106, 0.28);
+  font-size: 13px;
+  line-height: 1.65;
+  opacity: 0.82;
+}
+
+/* ── SECTION 04: ADVISORY ROADMAP (DISCOVER -> ASSESS -> RECOMMEND -> SUPPORT) */
+
+.sp-risk-roadmap {
+  padding: clamp(72px, 8.5vw, 122px) 0;
+  background: #f5f1e8;
+  color: #101d32;
+}
+
+.sp-risk-roadmap__head {
+  margin-bottom: clamp(36px, 4.5vw, 54px);
+}
+
+.sp-risk-roadmap__head h2 {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 3.8vw, 54px);
+  font-weight: 400;
+  color: #101d32;
+}
+
+.sp-risk-road-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sp-risk-road-line {
+  position: absolute;
+  top: 26px;
+  left: 5%;
+  width: 90%;
+  height: 2px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sp-risk-road-step {
+  position: relative;
+  z-index: 1;
+  text-align: left;
+  padding: 0 18px 24px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 29, 50, 0.14);
+  cursor: pointer;
+  color: #101d32;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sp-risk-road-step.is-active,
+.sp-risk-road-step:hover {
+  border-color: #c5a66a;
+  box-shadow: 0 18px 36px -18px rgba(16, 29, 50, 0.22);
+  transform: translateY(-3px);
+}
+
+.sp-risk-road-step__dot {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  background: #101d32;
+  color: #dfbe7b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.sp-risk-road-step.is-active .sp-risk-road-step__dot {
+  background: #c5a66a;
+  color: #0b1728;
+}
+
+.sp-risk-road-step span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #9e7937;
+  margin-bottom: 6px;
+}
+
+.sp-risk-road-step h3 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.sp-risk-road-step p {
+  margin: 0;
+  color: #46505e;
+  font-size: 13.5px;
+  line-height: 1.64;
+}
+
+/* ── SECTION 05: STRATEGIC CONSULTATION CTA W/ ORBIT SVG ────────────────── */
+
+.sp-risk-cta {
+  position: relative;
+  padding: clamp(78px, 9vw, 128px) 0;
+  background: linear-gradient(155deg, #101d32 0%, #0b1728 100%);
+  color: #f5f1e8;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sp-risk-cta__orbit {
+  position: absolute;
+  right: -120px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(560px, 60vw);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sp-risk-cta__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.sp-risk-cta__inner h2 {
+  margin: 14px 0 16px;
+  font-family: var(--display);
+  font-size: clamp(36px, 4.4vw, 62px);
+  font-weight: 400;
+  line-height: 0.98;
+  color: #ffffff;
+}
+
+.sp-risk-cta__inner p {
+  margin: 0 0 30px;
+  max-width: 52ch;
+  color: rgba(245, 241, 232, 0.78);
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.sp-risk-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 28px;
+  background: #c5a66a;
+  color: #0b1728;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.sp-risk-cta__btn:hover {
+  transform: translateY(-2px);
+  background: #dec082;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .sp-risk-hero__grid,
+  .sp-risk-challenges__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .sp-risk-pillar--banner,
+  .sp-risk-pillar--radar,
+  .sp-risk-pillar--photo,
+  .sp-risk-pillar--brief {
+    grid-column: span 12;
+  }
+
+  .sp-risk-road-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sp-risk-road-line {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .sp-risk-hero {
+    padding: 106px 0 58px;
+  }
+
+  .sp-risk-hero__title {
+    font-size: clamp(38px, 11vw, 50px);
+  }
+
+  .sp-risk-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sp-risk-hero__cta,
+  .sp-risk-cta__btn {
+    justify-content: center;
+  }
+
+  .sp-risk-road-track {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-risk * {
+    transition: none !important;
+  }
+}

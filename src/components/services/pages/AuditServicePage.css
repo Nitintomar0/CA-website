@@ -1,0 +1,520 @@
+/* ==========================================================================
+   SERVICE 04: AUDITING & ASSURANCE (.sp-audit-*)
+   Identity: The Cinematic Assurance Experience
+   Palette: Obsidian Charcoal (#0A0D12), Deep Slate (#121822),
+            Champagne Gold (#C5A66A), Warm Ivory Transition (#F5F1E8)
+   ========================================================================== */
+
+.sp-audit {
+  background: #0a0d12;
+  color: #f5f1e8;
+  overflow-x: clip;
+}
+
+.sp-audit__wrap {
+  width: min(1340px, calc(100% - var(--page) * 2));
+  margin-inline: auto;
+}
+
+.sp-audit__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #c5a66a;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.sp-audit__kicker::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ── SECTION 01: DARK CINEMATIC ASSURANCE HERO ─────────────────────────── */
+
+.sp-audit-hero {
+  position: relative;
+  min-height: clamp(660px, 90svh, 860px);
+  display: flex;
+  align-items: center;
+  padding: clamp(132px, 16vh, 178px) 0 clamp(76px, 9vh, 118px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sp-audit-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.sp-audit-hero__mask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sp-audit-hero__mask img {
+  object-fit: cover;
+  object-position: 66% 42%;
+  filter: contrast(1.06) brightness(0.84);
+}
+
+.sp-audit-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #0a0d12 0%,
+      rgba(10, 13, 18, 0.92) 38%,
+      rgba(10, 13, 18, 0.56) 62%,
+      rgba(10, 13, 18, 0.42) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 13, 18, 0.72) 0%,
+      rgba(10, 13, 18, 0.14) 30%,
+      rgba(10, 13, 18, 0.78) 100%
+    );
+}
+
+/* Subtle horizontal light horizon line sweeping gently once across viewport */
+.sp-audit-hero__horizon {
+  position: relative;
+  width: min(320px, 75%);
+  height: 1px;
+  background: rgba(197, 166, 106, 0.35);
+  margin: 26px 0;
+  overflow: hidden;
+}
+
+.sp-audit-hero__scan {
+  position: absolute;
+  inset: 0;
+  width: 90px;
+  background: linear-gradient(90deg, transparent, #f5e5bd, transparent);
+}
+
+.sp-audit-hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
+}
+
+.sp-audit-hero__title {
+  margin: 18px 0 0;
+  font-family: var(--display);
+  font-size: clamp(50px, 5.8vw, 88px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  color: #ffffff;
+}
+
+.sp-audit-hero__title em {
+  display: block;
+  font-style: italic;
+  color: #c5a66a;
+}
+
+.sp-audit-hero__lead {
+  max-width: 48ch;
+  margin: 0 0 32px;
+  color: rgba(245, 241, 232, 0.8);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.72;
+}
+
+.sp-audit-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.sp-audit-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 26px;
+  background: #c5a66a;
+  color: #0a0d12;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.sp-audit-hero__cta:hover {
+  transform: translateY(-2px);
+  background: #e2c588;
+}
+
+.sp-audit-hero__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5f1e8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(197, 166, 106, 0.45);
+  padding-bottom: 4px;
+}
+
+/* ── SECTION 02: THE VALUE OF ASSURANCE (EDITORIAL MANIFESTO) ──────────── */
+
+.sp-audit-value {
+  padding: clamp(72px, 8.5vw, 124px) 0;
+  background: #0e131b;
+  border-top: 1px solid rgba(197, 166, 106, 0.22);
+}
+
+.sp-audit-value__grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.36fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  margin-bottom: clamp(44px, 5vw, 68px);
+}
+
+.sp-audit-value__statement {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(26px, 2.7vw, 38px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.24;
+  color: #f5f1e8;
+}
+
+.sp-audit-value__photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  border: 1px solid rgba(197, 166, 106, 0.3);
+  overflow: hidden;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.sp-audit-value__photo img {
+  object-fit: cover;
+  object-position: 50% 44%;
+}
+
+.sp-audit-value__pillars {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(197, 166, 106, 0.22);
+  border: 1px solid rgba(197, 166, 106, 0.22);
+}
+
+.sp-audit-pillar {
+  padding: 24px 20px;
+  background: #0a0d12;
+}
+
+.sp-audit-pillar span {
+  display: block;
+  color: #c5a66a;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 12px;
+}
+
+.sp-audit-pillar p {
+  margin: 0;
+  color: rgba(245, 241, 232, 0.85);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* ── SECTION 03: AUDIT METHODOLOGY (4 ALTERNATING EDITORIAL CHAPTERS) ───── */
+
+.sp-audit-method {
+  padding: clamp(72px, 8.5vw, 124px) 0;
+  background: #0a0d12;
+}
+
+.sp-audit-method__head {
+  margin-bottom: clamp(42px, 5vw, 68px);
+}
+
+.sp-audit-method__head h2 {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 3.8vw, 54px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.sp-audit-stages {
+  display: grid;
+  gap: 24px;
+}
+
+.sp-audit-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: center;
+  padding: clamp(28px, 3.6vw, 44px);
+  background: #101620;
+  border: 1px solid rgba(197, 166, 106, 0.22);
+}
+
+.sp-audit-stage--alt {
+  background: #141c28;
+}
+
+.sp-audit-stage--alt .sp-audit-stage__left {
+  order: 2;
+}
+
+.sp-audit-stage--alt .sp-audit-stage__right {
+  order: 1;
+}
+
+.sp-audit-stage__code {
+  display: block;
+  color: #c5a66a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.sp-audit-stage h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(28px, 2.8vw, 42px);
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.sp-audit-stage__rule {
+  width: 100%;
+  height: 1px;
+  margin: 16px 0;
+  background: linear-gradient(90deg, #c5a66a, transparent);
+}
+
+.sp-audit-stage__sub {
+  margin: 0 0 8px;
+  color: #dfbe7b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sp-audit-stage__desc {
+  margin: 0;
+  color: rgba(245, 241, 232, 0.78);
+  font-size: 14.5px;
+  line-height: 1.72;
+}
+
+/* ── SECTION 04: ENGAGEMENT DOSSIER & EVIDENCE COMPOSITION ──────────────── */
+
+.sp-audit-scope {
+  padding: clamp(72px, 8.5vw, 120px) 0;
+  background: #0e131b;
+}
+
+.sp-audit-scope__grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.76fr) minmax(0, 1.24fr);
+  gap: clamp(36px, 5.5vw, 84px);
+  align-items: start;
+}
+
+.sp-audit-scope__sticky {
+  position: sticky;
+  top: 112px;
+}
+
+.sp-audit-scope__sticky h2 {
+  margin: 12px 0 22px;
+  font-family: var(--display);
+  font-size: clamp(32px, 3.6vw, 50px);
+  font-weight: 400;
+  line-height: 1.04;
+  color: #ffffff;
+}
+
+.sp-audit-scope__photo {
+  position: relative;
+  aspect-ratio: 4 / 3.2;
+  border: 1px solid rgba(197, 166, 106, 0.36);
+  overflow: hidden;
+}
+
+.sp-audit-scope__photo img {
+  object-fit: cover;
+}
+
+.sp-audit-binders {
+  border-top: 1px solid rgba(197, 166, 106, 0.25);
+}
+
+.sp-audit-binder {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 18px;
+  padding: clamp(24px, 2.8vw, 32px) 0;
+  border-bottom: 1px solid rgba(197, 166, 106, 0.22);
+}
+
+.sp-audit-binder span {
+  font-family: var(--display);
+  font-size: 26px;
+  color: #c5a66a;
+}
+
+.sp-audit-binder h3 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.sp-audit-binder p {
+  margin: 0;
+  color: rgba(245, 241, 232, 0.76);
+  font-size: 14.5px;
+  line-height: 1.72;
+}
+
+/* ── SECTION 05: SMOOTH DARK-TO-LIGHT CONSULTATION TRANSITION ───────────── */
+
+.sp-audit-transition {
+  padding: clamp(72px, 8vw, 118px) 0 clamp(44px, 5vw, 72px);
+  background: linear-gradient(180deg, #0e131b 0%, #262b33 28%, #f5f1e8 100%);
+  color: #101d32;
+}
+
+.sp-audit-cta-card {
+  padding: clamp(36px, 5vw, 62px);
+  background: #f5f1e8;
+  border: 1px solid rgba(16, 29, 50, 0.16);
+  box-shadow: 0 32px 64px -24px rgba(0, 0, 0, 0.45);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto;
+  gap: 28px;
+  align-items: center;
+}
+
+.sp-audit-cta-card h2 {
+  margin: 10px 0 12px;
+  font-family: var(--display);
+  font-size: clamp(32px, 3.6vw, 50px);
+  font-weight: 400;
+  color: #101d32;
+}
+
+.sp-audit-cta-card p {
+  margin: 0;
+  max-width: 54ch;
+  color: #414b59;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.sp-audit-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 28px;
+  background: #101d32;
+  color: #f5f1e8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.sp-audit-cta-btn:hover {
+  transform: translateY(-2px);
+  background: #0a0d12;
+  color: #c5a66a;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .sp-audit-value__grid,
+  .sp-audit-stage,
+  .sp-audit-scope__grid,
+  .sp-audit-cta-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .sp-audit-stage--alt .sp-audit-stage__left,
+  .sp-audit-stage--alt .sp-audit-stage__right {
+    order: initial;
+  }
+
+  .sp-audit-value__pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sp-audit-scope__sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .sp-audit-hero {
+    min-height: auto;
+    padding: 112px 0 64px;
+  }
+
+  .sp-audit-hero__title {
+    font-size: clamp(40px, 11.4vw, 52px);
+  }
+
+  .sp-audit-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sp-audit-hero__cta,
+  .sp-audit-cta-btn {
+    justify-content: center;
+  }
+
+  .sp-audit-value__photo {
+    aspect-ratio: 16 / 10;
+  }
+
+  .sp-audit-value__pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-audit-binder {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-audit * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,633 @@
+/* ==========================================================================
+   SERVICE 03: INDIRECT TAX & GST (.sp-gst-*)
+   Identity: The GST Intelligence Ecosystem
+   Palette: Dark Navy (#0B1728), Slate Navy (#13233A), Ivory (#F5F1E8),
+            Champagne Gold (#C5A66A), Soft White (#FFFFFF)
+   ========================================================================== */
+
+.sp-gst {
+  background: #0b1728;
+  color: #f5f1e8;
+  overflow-x: clip;
+}
+
+.sp-gst__wrap {
+  width: min(1340px, calc(100% - var(--page) * 2));
+  margin-inline: auto;
+}
+
+.sp-gst__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #dfbe7b;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.sp-gst__kicker::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ── SECTION 01: HERO (GST ECOSYSTEM) ──────────────────────────────────── */
+
+.sp-gst-hero {
+  position: relative;
+  padding: clamp(132px, 15vh, 174px) 0 clamp(76px, 8vw, 118px);
+  background:
+    radial-gradient(ellipse 64% 60% at 75% 32%, rgba(197, 166, 106, 0.14) 0%, transparent 72%),
+    linear-gradient(165deg, #0b1728 0%, #101d32 100%);
+  border-bottom: 1px solid rgba(197, 166, 106, 0.22);
+  isolation: isolate;
+}
+
+.sp-gst-hero__flow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.sp-gst-hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(350px, 0.95fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+}
+
+.sp-gst-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border: 1px solid rgba(197, 166, 106, 0.42);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 20px;
+  color: #dfbe7b;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sp-gst-hero__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c5a66a;
+  box-shadow: 0 0 12px #c5a66a;
+}
+
+.sp-gst-hero__title {
+  margin: 0 0 22px;
+  font-family: var(--display);
+  font-size: clamp(46px, 5.1vw, 78px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  color: #ffffff;
+}
+
+.sp-gst-hero__title em {
+  display: block;
+  font-style: italic;
+  color: #c5a66a;
+}
+
+.sp-gst-hero__lead {
+  max-width: 49ch;
+  margin: 0 0 32px;
+  color: rgba(245, 241, 232, 0.78);
+  font-size: clamp(15px, 1.12vw, 17px);
+  line-height: 1.72;
+}
+
+.sp-gst-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.sp-gst-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  background: #c5a66a;
+  color: #0b1728;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.sp-gst-hero__cta:hover {
+  transform: translateY(-2px);
+  background: #dec082;
+}
+
+.sp-gst-hero__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5f1e8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(197, 166, 106, 0.45);
+  padding-bottom: 4px;
+}
+
+/* Data Ecosystem Frame */
+.sp-gst-hero__media {
+  position: relative;
+  border: 1px solid rgba(197, 166, 106, 0.4);
+  background: #101d32;
+  padding: 12px;
+  box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.65);
+}
+
+.sp-gst-hero__photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.sp-gst-hero__photo img {
+  object-fit: cover;
+}
+
+.sp-gst-hero__telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sp-gst-hero__node {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(197, 166, 106, 0.2);
+}
+
+.sp-gst-hero__node span {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #c5a66a;
+  text-transform: uppercase;
+}
+
+.sp-gst-hero__node strong {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+/* ── SECTION 02: INTERACTIVE 5-STAGE GST WORKFLOW ───────────────────────── */
+
+.sp-gst-flow {
+  padding: clamp(72px, 8vw, 118px) 0;
+  background: #101d32;
+  color: #f5f1e8;
+}
+
+.sp-gst-flow__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.85fr);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: end;
+  margin-bottom: clamp(38px, 4.8vw, 56px);
+}
+
+.sp-gst-flow__head h2 {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 3.8vw, 54px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.03;
+  color: #ffffff;
+}
+
+.sp-gst-flow__overview {
+  margin: 0;
+  color: rgba(245, 241, 232, 0.76);
+  font-size: 14.5px;
+  line-height: 1.72;
+}
+
+.sp-gst-nodes-wrap {
+  position: relative;
+}
+
+.sp-gst-nodes-svg {
+  position: absolute;
+  top: 29px;
+  left: 5%;
+  width: 90%;
+  height: 2px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sp-gst-nodes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sp-gst-node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0 14px 20px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid rgba(245, 241, 232, 0.14);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.28s ease;
+}
+
+.sp-gst-node.is-active {
+  border-bottom-color: #c5a66a;
+}
+
+.sp-gst-node__chip {
+  display: inline-grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 18px;
+  background: #0b1728;
+  border: 1px solid rgba(197, 166, 106, 0.48);
+  color: #dfbe7b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transition: background 0.28s ease, color 0.28s ease, transform 0.28s ease;
+}
+
+.sp-gst-node.is-active .sp-gst-node__chip,
+.sp-gst-node:hover .sp-gst-node__chip {
+  background: #c5a66a;
+  color: #0b1728;
+  transform: translateY(-2px);
+}
+
+.sp-gst-node h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.sp-gst-node p {
+  margin: 0;
+  color: rgba(245, 241, 232, 0.68);
+  font-size: 12.5px;
+  line-height: 1.58;
+}
+
+.sp-gst-inspector {
+  margin-top: 26px;
+  padding: clamp(22px, 3vw, 32px);
+  background: rgba(11, 23, 40, 0.85);
+  border: 1px solid rgba(197, 166, 106, 0.35);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.sp-gst-inspector__stage {
+  padding: 8px 14px;
+  background: rgba(197, 166, 106, 0.16);
+  border: 1px solid rgba(197, 166, 106, 0.45);
+  color: #dfbe7b;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sp-gst-inspector h4 {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.sp-gst-inspector p {
+  margin: 0;
+  color: rgba(245, 241, 232, 0.78);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* ── SECTION 03: GST SERVICE MODULES ────────────────────────────────────── */
+
+.sp-gst-services {
+  padding: clamp(72px, 8vw, 118px) 0;
+  background: #ffffff;
+  color: #101d32;
+}
+
+.sp-gst-services__head {
+  max-width: 720px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.sp-gst-services__head h2 {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 3.8vw, 54px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: #101d32;
+}
+
+.sp-gst-services__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+}
+
+.sp-gst-panel {
+  position: relative;
+  padding: clamp(26px, 3vw, 38px);
+  background: #f8f5ee;
+  border: 1px solid rgba(16, 29, 50, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+
+.sp-gst-panel:hover {
+  border-color: #c5a66a;
+  box-shadow: 0 22px 44px -20px rgba(16, 29, 50, 0.16);
+  transform: translateY(-3px);
+}
+
+.sp-gst-panel__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #9e7937;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.sp-gst-panel h3 {
+  margin: 8px 0 0;
+  font-family: var(--display);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: #101d32;
+}
+
+.sp-gst-panel p {
+  margin: 0;
+  color: #454f5e;
+  font-size: 14.5px;
+  line-height: 1.72;
+}
+
+/* ── SECTION 04: COMPLIANCE MANAGEMENT (RECORD DISCIPLINE) ──────────────── */
+
+.sp-gst-records {
+  padding: clamp(72px, 8vw, 118px) 0;
+  background: #0b1728;
+  color: #f5f1e8;
+}
+
+.sp-gst-records__grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(36px, 5vw, 76px);
+  align-items: center;
+}
+
+.sp-gst-records__photo {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  border: 1px solid rgba(197, 166, 106, 0.35);
+  overflow: hidden;
+}
+
+.sp-gst-records__photo img {
+  object-fit: cover;
+}
+
+.sp-gst-records__disclaimer {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 2px solid #c5a66a;
+  color: rgba(245, 241, 232, 0.72);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.sp-gst-records__content h2 {
+  margin: 12px 0 24px;
+  font-family: var(--display);
+  font-size: clamp(32px, 3.6vw, 50px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: #ffffff;
+}
+
+.sp-gst-records__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.sp-gst-record-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(197, 166, 106, 0.22);
+  align-items: start;
+}
+
+.sp-gst-record-item__idx {
+  color: #c5a66a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding-top: 2px;
+}
+
+.sp-gst-record-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: rgba(245, 241, 232, 0.9);
+}
+
+/* ── SECTION 05: IVORY FINAL ASSISTANCE CTA ─────────────────────────────── */
+
+.sp-gst-cta {
+  padding: clamp(64px, 7.5vw, 104px) 0;
+  background: #f5f1e8;
+  color: #101d32;
+}
+
+.sp-gst-cta__box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto;
+  gap: 28px;
+  align-items: center;
+  padding: clamp(34px, 4.5vw, 56px);
+  background: #ffffff;
+  border: 1px solid rgba(16, 29, 50, 0.16);
+  box-shadow: 0 24px 48px -24px rgba(16, 29, 50, 0.16);
+}
+
+.sp-gst-cta__box h2 {
+  margin: 10px 0 12px;
+  font-family: var(--display);
+  font-size: clamp(32px, 3.6vw, 50px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: #101d32;
+}
+
+.sp-gst-cta__box p {
+  margin: 0;
+  max-width: 54ch;
+  color: #4b5563;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.sp-gst-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 26px;
+  background: #101d32;
+  color: #f5f1e8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.sp-gst-cta__btn:hover {
+  background: #0b1728;
+  color: #dfbe7b;
+  transform: translateY(-2px);
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .sp-gst-hero__grid,
+  .sp-gst-flow__head,
+  .sp-gst-records__grid,
+  .sp-gst-cta__box {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .sp-gst-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+
+  .sp-gst-nodes-svg {
+    display: none;
+  }
+
+  .sp-gst-services__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sp-gst-hero {
+    padding: 106px 0 56px;
+  }
+
+  .sp-gst-hero__title {
+    font-size: clamp(38px, 11vw, 48px);
+  }
+
+  .sp-gst-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sp-gst-hero__cta,
+  .sp-gst-cta__btn {
+    justify-content: center;
+  }
+
+  .sp-gst-hero__telemetry-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-gst-nodes {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    border-left: 2px solid #c5a66a;
+    padding-left: 16px;
+  }
+
+  .sp-gst-node {
+    padding: 0 0 16px;
+  }
+
+  .sp-gst-inspector {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-gst * {
+    transition: none !important;
+  }
+}

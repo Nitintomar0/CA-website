@@ -20,6 +20,7 @@ export type ServicePageData = {
   title: string;
   lead: string;
   heroImage: string;
+  secondaryImage?: string;
   imageAlt: string;
   variant: "accounting" | "registration" | "indirect-tax" | "direct-tax" | "audit" | "risk" | "corporate";
   overview: string;
@@ -36,8 +37,9 @@ export const servicePages: Record<string, ServicePageData> = {
     eyebrow: "Financial operations",
     title: "Accounting & Bookkeeping Services",
     lead: "A clear, well-maintained financial record gives management the context to act with confidence.",
-    heroImage: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1800&q=88",
-    imageAlt: "Financial planning documents and calculator on a desk",
+    heroImage: "/images/services/hero-accounting.webp",
+    secondaryImage: "/images/insights/taxation-itr.webp",
+    imageAlt: "Accounting workspace with ledger books, financial bar-chart statements, fountain pen, laptop and calculator",
     variant: "accounting",
     overview: "Our accounting support is designed around the rhythm of your business. From routine bookkeeping and reconciliations to management reporting and payroll coordination, we help organise information into dependable records and practical financial insight. The precise scope is agreed after understanding your systems, team and reporting needs.",
     modules: [
@@ -81,8 +83,9 @@ export const servicePages: Record<string, ServicePageData> = {
     eyebrow: "Business formation",
     title: "Company Registration in India",
     lead: "A considered start for founders choosing the structure and compliance path that fits the venture they are building.",
-    heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=88",
-    imageAlt: "Contemporary office building representing business incorporation",
+    heroImage: "/images/services/hero-registration.webp",
+    secondaryImage: "/about/story-hero.webp",
+    imageAlt: "Golden-hour executive boardroom table with bound constitution paper folio and brass seal overlooking glass corporate towers",
     variant: "registration",
     overview: "We support founders and teams in Noida and across India with a structured company-registration process. The most suitable entity depends on ownership, capital, governance, funding plans and the nature of the proposed activity. We explain the paperwork and the sequence clearly before an application is prepared.",
     modules: [
@@ -118,8 +121,9 @@ export const servicePages: Record<string, ServicePageData> = {
     eyebrow: "GST consultancy",
     title: "Indirect Tax Advisory — GST Consultancy",
     lead: "Practical GST guidance that connects transactions, documentation and filing responsibilities to day-to-day operations.",
-    heroImage: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=88",
-    imageAlt: "Business professionals reviewing compliance documents",
+    heroImage: "/images/services/hero-gst.webp",
+    secondaryImage: "/images/services/desk-compliance-topview.webp",
+    imageAlt: "Midnight slate workspace with GST reconciliation ledgers, analytical financial charts on laptop, gold pen and calculator",
     variant: "indirect-tax",
     overview: "Indirect-tax questions are often operational questions: how supplies are structured, what contracts say, how invoices move and whether input records support the position taken. Our work brings these threads together so that GST compliance and advisory are approached with a clearer working record.",
     modules: [
@@ -152,8 +156,9 @@ export const servicePages: Record<string, ServicePageData> = {
     eyebrow: "Income & international tax",
     title: "Direct Tax Advisory — Income Tax & International Taxation",
     lead: "Tax advice that is grounded in the facts, reporting responsibilities and cross-border context of the people and businesses we support.",
-    heroImage: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1800&q=88",
-    imageAlt: "Financial documents with calculator and pen",
+    heroImage: "/images/services/hero-direct-tax.webp",
+    secondaryImage: "/images/insights/regulatory-gavel.webp",
+    imageAlt: "Warm stone executive desk with cream planning stationery sheets, navy leather portfolio, fountain pen and desk calendar markers",
     variant: "direct-tax",
     overview: "Direct-tax matters can span personal and corporate filings, advance-tax planning, assessment responses and the complexities of cross-border transactions. We help clients approach these matters with a well-organised record and a clear view of the work that needs attention.",
     modules: [
@@ -187,8 +192,9 @@ export const servicePages: Record<string, ServicePageData> = {
     eyebrow: "Audit & assurance",
     title: "Auditing & Assurance Services",
     lead: "A disciplined review process that helps bring structure, evidence and useful perspective to financial and operational information.",
-    heroImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1800&q=88",
-    imageAlt: "Professional reviewing financial report at a desk",
+    heroImage: "/images/services/hero-audit.webp",
+    secondaryImage: "/images/insights/regulatory-gavel.webp",
+    imageAlt: "Chartered Accountant reviewing multi-column audit statements and financial ledgers under warm evening banker's lamp illumination",
     variant: "audit",
     overview: "Audit work is most valuable when it is well-planned, evidence-led and communicated clearly. We support organisations with statutory, tax, internal, management and special-purpose audit work, with the precise applicability and scope established before the engagement begins.",
     modules: [
@@ -222,8 +228,9 @@ export const servicePages: Record<string, ServicePageData> = {
     eyebrow: "Strategic risk & growth",
     title: "Risk Advisory & Business Advisory Services",
     lead: "A proactive way to see operating risk, improve the systems behind decisions and put business information to work.",
-    heroImage: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1800&q=88",
-    imageAlt: "Business team collaborating in a strategic workshop",
+    heroImage: "/images/services/hero-advisory.webp",
+    secondaryImage: "/images/about/vra-advisory-office.webp",
+    imageAlt: "Modern twilight executive boardroom overlooking financial skyline with brushed brass compass and open strategy folio",
     variant: "risk",
     overview: "Risk management is not only about finding what went wrong. It is about understanding how people, information and controls work together before issues become costly. Our advisory work connects risk-based review, process improvement and business-performance thinking to the realities of management decisions.",
     modules: [
@@ -257,8 +264,9 @@ export const servicePages: Record<string, ServicePageData> = {
     eyebrow: "Governance & FEMA",
     title: "Corporate, Secretarial & FEMA Compliance Services",
     lead: "Clear, organised support for the records, filings and governance processes that sit behind a well-run company.",
-    heroImage: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=88",
-    imageAlt: "Professional corporate office interior",
+    heroImage: "/images/services/hero-corporate.webp",
+    secondaryImage: "/images/insights/featured-tax.webp",
+    imageAlt: "Limestone architectural corporate atrium with navy statutory minute binders secured by champagne-gold ribbons",
     variant: "corporate",
     overview: "Corporate compliance needs disciplined records and a reliable process for change. We support companies through incorporation, ROC work, board and shareholder documentation, director compliance, share transactions, closure matters and FEMA-related questions, with the required filings and approvals evaluated for the facts of each case.",
     modules: [
